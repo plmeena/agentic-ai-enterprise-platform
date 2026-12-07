@@ -1,0 +1,11 @@
+flowchart TB
+  User[Enterprise User] --> Gateway[API Gateway and Identity]
+  Gateway --> Orchestrator[Python Agent Orchestrator]
+  Orchestrator --> Policy[Policy and Approval]
+  Orchestrator <--> Specialist[Specialist Agents]
+  Orchestrator <--> MCP[MCP Tool Servers]
+  Orchestrator <--> A2A[A2A Agent Network]
+  MCP --> Java[Java Spring Boot Services]
+  Java --> Data[(Systems of Record)]
+  Orchestrator --> Model[Model Gateway]
+  Orchestrator --> Telemetry[OpenTelemetry and Audit]
