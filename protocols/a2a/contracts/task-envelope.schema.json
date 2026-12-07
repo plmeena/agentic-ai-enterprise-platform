@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/a2a-task-envelope.schema.json",
+  "title": "A2A Task Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["taskId", "fromAgent", "toAgent", "tenantId", "deadline", "input"],
+  "properties": {
+    "taskId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "fromAgent": {"type": "string", "minLength": 1, "maxLength": 128},
+    "toAgent": {"type": "string", "minLength": 1, "maxLength": 128},
+    "tenantId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "deadline": {"type": "string", "format": "date-time"},
+    "input": {"type": "object"},
+    "traceparent": {"type": "string", "maxLength": 256}
+  }
+}
